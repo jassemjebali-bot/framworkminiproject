@@ -1,1 +1,30 @@
-<p>detail works!</p>
+@if (evenement(); as e) {
+  <article class="detail">
+    <app-badge-categorie [categorie]="e.categorie"></app-badge-categorie>
+    @if (termine()) {
+      <span class="mention">Terminé</span>
+    }
+
+    <h1>{{ e.titre }}</h1>
+    <p>{{ e.description }}</p>
+    <p><strong>Club :</strong> {{ e.club }}</p>
+    <p><strong>Date :</strong> {{ e.date | date: 'EEEE d MMMM y, HH:mm' }}</p>
+    <p><strong>Lieu :</strong> {{ e.lieu }}</p>
+    <p><strong>Tarif :</strong> {{ e.gratuit ? 'Gratuit' : 'Payant' }}</p>
+
+    <div class="barre">
+      <div class="remplie" [style.width.%]="pourcentage()"></div>
+    </div>
+    <p>{{ e.placesReservees }} / {{ e.capacite }} places · {{ placesRestantes() | etatPlaces }}</p>
+
+    @if (reservations.estInscrit(e.id)) {
+      <p class="inscrit">Vous êtes déjà inscrit</p>
+    } @else if (placesRestantes() > 0 && !termine()) {
+      <a class="bouton" [routerLink]="['/evenements', e.id, 'reserver']">Réserver</a>
+    }
+  </article>
+} @else {
+  <p>Événement introuvable</p>
+}
+
+<a routerLink="/evenements">← Retour à la liste</a>

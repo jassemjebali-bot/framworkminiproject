@@ -1,0 +1,7 @@
+form { max-width: 420px; display: flex; flex-direction: column; gap: 12px; }
+.champ { display: flex; flex-direction: column; gap: 4px; }
+input { padding: 8px 10px; border: 1px solid #dadae3; border-radius: 6px; font: inherit; }
+input.ng-invalid.ng-touched { border-color: #dd0031; }
+.erreur { color: #c3002f; font-size: 0.85rem; margin: 0; }
+button { background: #dd0031; color: #fff; border: 0; border-radius: 6px; padding: 10px 20px; cursor: pointer; width: fit-content; }
+.aide { color: #555; font-size: 0.85rem; margin-top: 16px; }
