@@ -1,6 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Evenements } from '../../services/evenements';
+import { Favoris } from '../../services/favoris';
 import { Evenement, Categorie } from '../../modeles/evenements';
 import { CarteEvenement } from '../../composants/carte-evenement/carte-evenement';
 import { FiltreEvenementsPipe } from '../../pipes/filtre-evenements-pipe';
@@ -14,16 +15,13 @@ import { TriEvenementsPipe } from '../../pipes/tri-evenements-pipe';
 })
 export class Liste {
   evenements = inject(Evenements);
+  favoris = inject(Favoris);
 
   recherche = signal('');
   categorie = signal<Categorie | 'toutes'>('toutes');
   tri = signal<'date-asc' | 'date-desc' | 'places'>('date-asc');
 
-  favoris = signal<number[]>([]);
-
   ajouterFavori(e: Evenement) {
-    if (!this.favoris().includes(e.id)) {
-      this.favoris.update(f => [...f, e.id]);
-    }
+    this.favoris.ajouter(e.id);
   }
 }

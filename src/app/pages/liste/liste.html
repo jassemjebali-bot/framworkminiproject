@@ -18,7 +18,7 @@
   </select>
 </div>
 
-<p class="favoris">Favoris : {{ favoris().length }}</p>
+<p class="favoris">Favoris : {{ favoris.nombre() }}</p>
 
 <section class="grille">
   @for (e of evenements.liste() | filtreEvenements: recherche() : categorie() | triEvenements: tri(); track e.id) {

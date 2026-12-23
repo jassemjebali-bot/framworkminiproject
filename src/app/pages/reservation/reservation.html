@@ -1,1 +1,67 @@
-<p>reservation works!</p>
+@if (evenement(); as e) {
+  <h1>Réserver : {{ e.titre }}</h1>
+
+  @if (confirmation()) {
+    <p class="succes">Votre réservation est enregistrée. Merci !</p>
+    <a routerLink="/mes-reservations">Aller à mes réservations</a>
+  } @else if (reservations.estInscrit(e.id)) {
+    <p class="succes">Vous êtes déjà inscrit à cet événement.</p>
+    <a routerLink="/mes-reservations">Voir mes réservations</a>
+  } @else if (termine() || placesRestantes() === 0) {
+    <p class="erreur">Cet événement est complet ou terminé : réservation impossible.</p>
+  } @else {
+    <form [formGroup]="form" (ngSubmit)="envoyer()" novalidate>
+      <div class="champ">
+        <label for="nom">Nom complet</label>
+        <input id="nom" formControlName="nom">
+        @if (nom.invalid && nom.touched) {
+          <p class="erreur">
+            @if (nom.errors?.['required']) { Le nom est obligatoire. }
+            @else if (nom.errors?.['nomComplet']) { Indiquez votre prénom et votre nom. }
+          </p>
+        }
+      </div>
+
+      <div class="champ">
+        <label for="tel">Téléphone</label>
+        <input id="tel" formControlName="telephone">
+        @if (telephone.invalid && telephone.touched) {
+          <p class="erreur">
+            @if (telephone.errors?.['required']) { Le téléphone est obligatoire. }
+            @else if (telephone.errors?.['pattern']) { Le numéro doit contenir exactement 8 chiffres. }
+          </p>
+        }
+      </div>
+
+      <div class="champ">
+        <label for="nb">Nombre de places (il en reste {{ placesRestantes() }})</label>
+        <input id="nb" type="number" formControlName="nbPlaces">
+        @if (nbPlaces.invalid && nbPlaces.touched) {
+          <p class="erreur">
+            @if (nbPlaces.errors?.['required']) { Indiquez un nombre de places. }
+            @else if (nbPlaces.errors?.['min'] || nbPlaces.errors?.['max']) { Entre 1 et 4 places. }
+            @else if (nbPlaces.errors?.['placesDisponibles']) {
+              Il ne reste que {{ nbPlaces.errors?.['placesDisponibles'].restantes }} place(s).
+            }
+          </p>
+        }
+      </div>
+
+      <div class="champ case">
+        <label>
+          <input type="checkbox" formControlName="reglement">
+          J'accepte le règlement du club
+        </label>
+        @if (reglement.invalid && reglement.touched) {
+          <p class="erreur">Vous devez accepter le règlement.</p>
+        }
+      </div>
+
+      <button type="submit">Valider ma réservation</button>
+    </form>
+  }
+} @else {
+  <p>Événement introuvable</p>
+}
+
+<a routerLink="/evenements">← Retour à la liste</a>
