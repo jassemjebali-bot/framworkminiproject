@@ -1,0 +1,4 @@
+.filtres { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+input, select { padding: 8px 10px; border: 1px solid #dadae3; border-radius: 6px; font: inherit; }
+.favoris { font-weight: 600; }
+.grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }

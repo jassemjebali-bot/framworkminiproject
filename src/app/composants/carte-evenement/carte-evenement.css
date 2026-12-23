@@ -1,0 +1,10 @@
+.carte { border: 1px solid #dadae3; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 4px; background: #fff; }
+.carte.termine { opacity: 0.5; filter: grayscale(1); }
+.mention { font-weight: 700; color: #c3002f; }
+h2 { margin: 8px 0 0; font-size: 1.1rem; }
+p { margin: 0; }
+.club { color: #555; }
+.places { font-weight: 600; }
+.actions { display: flex; gap: 8px; margin-top: 8px; align-items: center; }
+.actions a { color: #1b1b2f; }
+button { background: #dd0031; color: #fff; border: 0; border-radius: 6px; padding: 6px 12px; cursor: pointer; }
