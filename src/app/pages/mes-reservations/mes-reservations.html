@@ -1,1 +1,16 @@
-<p>mes-reservations works!</p>
+<h1>Mes réservations</h1>
+
+@for (r of reservations.mesReservations(); track r.id) {
+  @let e = evenements.trouver(r.evenementId);
+  <article class="ligne">
+    <div>
+      <h2>{{ e?.titre }}</h2>
+      <p>Événement : {{ e?.date | date: 'EEE d MMM y, HH:mm' }}</p>
+      <p>{{ r.nbPlaces }} place(s) · réservé le {{ r.dateReservation | date: 'dd/MM/yyyy' }}</p>
+    </div>
+    <button (click)="reservations.annuler(r.id)">Annuler</button>
+  </article>
+} @empty {
+  <p>Vous n'avez aucune réservation pour le moment.</p>
+  <a routerLink="/evenements">Parcourir les événements</a>
+}
