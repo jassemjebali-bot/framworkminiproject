@@ -1,0 +1,11 @@
+<h2>Événements recommandés</h2>
+<ul>
+  @for (e of recommandes(); track e.id) {
+    <li>
+      <a [routerLink]="['/evenements', e.id]">{{ e.titre }}</a>
+      · {{ e.date | date: 'd MMM y' }} · {{ e.club }}
+    </li>
+  } @empty {
+    <li>Aucun autre événement à recommander.</li>
+  }
+</ul>

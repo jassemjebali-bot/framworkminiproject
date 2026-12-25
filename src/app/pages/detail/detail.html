@@ -23,6 +23,13 @@
       <a class="bouton" [routerLink]="['/evenements', e.id, 'reserver']">Réserver</a>
     }
   </article>
+  @defer (on viewport) {
+  <app-evenements-recommandes [evenement]="e" />
+} @placeholder {
+  <p>Suggestions à venir...</p>
+} @loading (minimum 500ms) {
+  <p>Chargement des suggestions...</p>
+}
 } @else {
   <p>Événement introuvable</p>
 }

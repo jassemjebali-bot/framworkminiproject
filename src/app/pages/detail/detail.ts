@@ -5,7 +5,7 @@ import { Evenements } from '../../services/evenements';
 import { Reservations } from '../../services/reservations';
 import { BadgeCategorie } from '../../composants/badge-categorie/badge-categorie';
 import { EtatPlacesPipe } from '../../pipes/etat-places-pipe';
-
+import { EvenementsRecommandes } from '../../composants/evenements-recommandes/evenements-recommandes';
 @Component({
   selector: 'app-detail',
   imports: [DatePipe, RouterLink, BadgeCategorie, EtatPlacesPipe],
