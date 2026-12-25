@@ -8,7 +8,7 @@ import { EtatPlacesPipe } from '../../pipes/etat-places-pipe';
 import { EvenementsRecommandes } from '../../composants/evenements-recommandes/evenements-recommandes';
 @Component({
   selector: 'app-detail',
-  imports: [DatePipe, RouterLink, BadgeCategorie, EtatPlacesPipe],
+  imports: [DatePipe, RouterLink, BadgeCategorie, EtatPlacesPipe, EvenementsRecommandes],
   templateUrl: './detail.html',
   styleUrl: './detail.css',
 })
