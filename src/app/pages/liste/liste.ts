@@ -16,7 +16,15 @@ import { TriEvenementsPipe } from '../../pipes/tri-evenements-pipe';
 export class Liste {
   evenements = inject(Evenements);
   favoris = inject(Favoris);
+  changerCategorie(event: Event) {
+  const valeur = (event.target as HTMLSelectElement).value;
+  this.categorie.set(valeur as Categorie | 'toutes');
+}
 
+changerTri(event: Event) {
+  const valeur = (event.target as HTMLSelectElement).value;
+  this.tri.set(valeur as 'date-asc' | 'date-desc' | 'places');
+}
   recherche = signal('');
   categorie = signal<Categorie | 'toutes'>('toutes');
   tri = signal<'date-asc' | 'date-desc' | 'places'>('date-asc');

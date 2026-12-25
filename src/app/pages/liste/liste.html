@@ -3,7 +3,7 @@
 <div class="filtres">
   <input type="text" placeholder="Rechercher un titre ou un club" [(ngModel)]="recherche">
 
-  <select [(ngModel)]="categorie">
+  <select [value]="categorie()" (change)="changerCategorie($event)">
     <option value="toutes">Toutes</option>
     <option value="atelier">Atelier</option>
     <option value="conference">Conférence</option>
@@ -11,7 +11,7 @@
     <option value="sortie">Sortie</option>
   </select>
 
-  <select [(ngModel)]="tri">
+  <select [value]="tri()" (change)="changerTri($event)">
     <option value="date-asc">Date croissante</option>
     <option value="date-desc">Date décroissante</option>
     <option value="places">Places restantes</option>
